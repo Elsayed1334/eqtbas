@@ -68,7 +68,11 @@ function viewHome(){
   const counts = {}; Q.forEach(q=>counts[q.a]=(counts[q.a]||0)+1);
   const topAuthors = Object.keys(counts).sort((x,y)=>counts[y]-counts[x]).slice(0,6);
   const recent = Q.slice(-8).reverse();
+  const notifOn = localStorage.getItem('eqtbas.notify')==='1';
   main.innerHTML = `
+    ${notifOn?'':`<div class="note" style="display:flex;align-items:center;gap:10px;justify-content:space-between">
+      <span>فعّل التذكير اليومي ليصلك اقتباس جديد كل يوم على جوالك.</span>
+      <button class="btn primary" id="enable-notif" style="white-space:nowrap">تفعيل</button></div>`}
     <section class="hero">
       <div class="hero-label">اقتباس اليوم</div>
       ${tq?qcard(tq,{cls:'today'}):''}
@@ -159,6 +163,7 @@ function viewAbout(){
       <div class="stat"><b>${Q.length}</b><span>اقتباسًا منشورًا</span></div>
       <div class="stat"><b>${A.length}</b><span>مؤلفًا</span></div>
       <div class="stat"><b>${U.length}</b><span>مقولة مرفوضة/مشكوكة</span></div>
+      <div class="stat"><b>${(window.IMAGES||[]).length}</b><span>صورة جاهزة</span></div>
     </div>
     <div class="note"><b>قاعدة النشر:</b> لا يُنشر قول بلا مصدر. ما نعرف أنه منسوب خطأً لا يُنشر، وما لم نتحقق منه يُوضع في <a href="#/unsure">قسم «شائعة النسبة»</a>.</div>
     <div class="note"><b>المستويات:</b><br>
@@ -245,6 +250,7 @@ async function toggleDaily(){
   if(localStorage.getItem('eqtbas.notified')!==todayKey()) showDaily().catch(()=>{});
 }
 el('#btn-bell').onclick=toggleDaily;
+main.addEventListener('click',e=>{ if(e.target.id==='enable-notif'){ toggleDaily(); } });
 if(localStorage.getItem('eqtbas.notify')==='1'){
   setTimeout(()=>{ bellState(); if(localStorage.getItem('eqtbas.notified')!==todayKey()) showDaily().catch(()=>{}); },1500);
 }
