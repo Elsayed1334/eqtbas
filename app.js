@@ -43,7 +43,7 @@ function qcard(q, opts){
   const a = byAuthor[q.a]||{n:'غير معروف',id:''};
   const tags = (q.g||[]).map(g=>`<a class="tag" href="#/search?q=${encodeURIComponent(g)}">${esc(g)}</a>`).join('');
   const orig = q.tr ? `<div class="orig" dir="ltr">“${esc(q.tr)}”</div>` : '';
-  const srcLine = `<span class="src">${esc(q.s||'')}${q.d?' — '+esc(q.d):''}${q.y?' · '+esc(q.y):''} ${q.u?`· <a href="${esc(q.u)}" target="_blank" rel="noopener">المصدر</a>`:''}</span>`;
+  const srcLine = `<span class="src">${esc(q.s||'')}${q.d?' — '+esc(q.d):''}${q.y?' · '+esc(q.y):''} ${q.u?`· <a href="${esc(q.u)}" target="_blank" rel="noopener">${esc(q.ul||'المصدر')}</a>`:''}</span>`;
   return `<article class="qcard ${opts.cls||''}" data-id="${q.i}">
     <p class="qt">${esc(q.t)}</p>
     ${orig}
