@@ -123,6 +123,16 @@ function viewUnsure(){
       <span class="src">${esc(x.why||'')}</span></article>`).join('')}`;
   renderCats('');
 }
+function viewSingle(id){
+  const q=byId[id];
+  if(!q){main.innerHTML='<div class="empty">الاقتباس غير موجود.</div>';return;}
+  const a=byAuthor[q.a]||{n:''};
+  main.innerHTML=`<div class="sect-h"><h2>اقتباس</h2><a href="#/">الرئيسية</a></div>
+    ${qcard(q,{cls:'today'})}
+    <div class="sect-h"><h2>من المؤلف</h2><a href="#/author/${a.id}">كل أقواله</a></div>
+    ${Q.filter(x=>x.a===q.a&&x.i!==q.i).slice(0,3).map(x=>qcard(x)).join('')}`;
+  renderCats('');
+}
 function viewAbout(){
   main.innerHTML = `<div class="author-hd"><h1>عن اقتباس</h1>
     <p>«اقتباس» مكتبة عربية للأقوال والحكم من الفلاسفة والأدباء والعلماء والقادة والشعراء، ومن الأمثال الشعبية. لكل قول بطاقة تحمل صاحبه ومصدره، ورابطًا للتحقق.</p></div>
@@ -149,6 +159,7 @@ function route(){
   if(parts[0]==='cat') viewCat(parts[1]||'');
   else if(parts[0]==='author') viewAuthor(parts[1]);
   else if(parts[0]==='search') viewSearch(decodeURIComponent((qs||'').replace(/^q=/,'')));
+  else if(parts[0]==='q') viewSingle(parts[1]);
   else if(parts[0]==='unsure') viewUnsure();
   else if(parts[0]==='about') viewAbout();
   else if(parts[0]==='img'){ viewHome(); const q=byId[parts[1]]; if(q) setTimeout(()=>openImg(q),150); }
