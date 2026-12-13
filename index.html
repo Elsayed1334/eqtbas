@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>اقتباس — حكم وأقوال المفكرين والأدباء عبر التاريخ</title>
+<meta name="description" content="اقتباس: مكتبة موثّقة من حكم وأقوال الفلاسفة والأدباء والعلماء والقادة والشعراء والأمثال، مع مصدر كل قول ورابطه، وصور مشاركة أنيقة.">
+<meta name="theme-color" content="#0f0d0b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="#/">
+    <img class="brand-logo" src="assets/logo.png" alt="اقتباس">
+    <span class="brand-txt"><b>اقتباس</b><i>حكم وأقوال المفكرين والأدباء</i></span>
+  </a>
+  <div class="hdr-actions">
+    <button class="icon-btn" id="btn-random" title="اقتباس عشوائي" aria-label="اقتباس عشوائي">↻</button>
+    <button class="icon-btn" id="btn-about" title="عن الموقع" aria-label="عن الموقع">؟</button>
+  </div>
+</header>
+<nav class="cats" id="cats" aria-label="الأقسام"></nav>
+<div class="searchwrap">
+  <input id="q" type="search" placeholder="ابحث في الأقوال أو المؤلفين أو الموضوعات…" autocomplete="off" aria-label="بحث">
+  <button class="clear-btn" id="q-clear" hidden>×</button>
+</div>
+<main id="main"></main>
+<footer class="ftr">
+  <img src="assets/logo.png" alt="" class="ftr-logo">
+  <p>اقتباس — كل قول هنا مقترن بمصدره. الأقوال المشهورة المنسوبة خطأً لم تُنشر، وما لم نتحقق من نسبته وُضع في <a href="#/unsure">قسم مستقل</a>.</p>
+  <p class="ftr-small">موقع مجاني · <a href="#/about">عن الموقع ومنهجه</a></p>
+</footer>
+
+<div class="modal" id="img-modal" hidden>
+  <div class="modal-in">
+    <button class="modal-x" id="img-close" aria-label="إغلاق">×</button>
+    <canvas id="share-canvas" width="1080" height="1080"></canvas>
+    <div class="img-ctrls">
+      <div class="seg" id="variants">
+        <button data-v="midnight" class="on">ليل</button>
+        <button data-v="emerald">زمرد</button>
+        <button data-v="parchment">رَق</button>
+      </div>
+      <div class="seg" id="sizes">
+        <button data-s="square" class="on">مربع</button>
+        <button data-s="story">ستوري</button>
+      </div>
+    </div>
+    <div class="img-btns">
+      <button class="btn primary" id="img-dl">تحميل الصورة</button>
+      <button class="btn" id="img-share">مشاركة</button>
+    </div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
