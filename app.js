@@ -236,7 +236,7 @@ async function drawCard(q){
 
   const maxW = W-220;
   const text = q.t;
-  let fs = text.length>320?40 : text.length>230?46 : text.length>170?52 : text.length>120?60 : text.length>70?70 : 80;
+  let fs = text.length>320?42 : text.length>230?48 : text.length>170?56 : text.length>120?64 : text.length>70?78 : 96;
   const a = byAuthor[q.a]||{n:''};
   ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.direction='rtl';
   ctx.font = `700 ${fs}px Amiri, serif`;
@@ -248,7 +248,8 @@ async function drawCard(q){
   }
   const lh = fs*1.75;
   const blockH = lines.length*lh;
-  let cy = H/2 - blockH/2 + lh/2 - (story?40:10);
+  const totalH = blockH + 34 + 62 + (q.s?52:0);
+  let cy = (H-totalH)/2 + lh/2;
   ctx.fillStyle=p.ink;
   lines.forEach((ln,i)=>{ ctx.fillText(ln, W/2, cy + i*lh); });
   let y = cy + lines.length*lh + 34;
