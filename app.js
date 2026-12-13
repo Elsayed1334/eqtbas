@@ -243,6 +243,15 @@ async function toggleDaily(){
   let perm='denied';
   try{ perm = Notification.permission==='granted' ? 'granted' : await Notification.requestPermission(); }catch(_){ perm='denied'; }
   if(perm!=='granted'){ toast('لم يُسمح بالإشعارات من المتصفح'); return; }
+  if(window.eqtbasEnablePush){
+    const r=await window.eqtbasEnablePush();
+    if(r && r.ok){
+      localStorage.setItem('eqtbas.notify','1'); bellState();
+      toast('تم تفعيل الإشعارات اليومية على هذا الجهاز');
+      return;
+    }
+    if(r && r.reason==='denied'){ toast('لم يُسمح بالإشعارات من المتصفح'); return; }
+  }
   localStorage.setItem('eqtbas.notify','1');
   try{
     const reg=await navigator.serviceWorker.ready;

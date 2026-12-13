@@ -1,5 +1,5 @@
-const C='eqtbas-v2';
-const ASSETS=['./','./index.html','./styles.css','./app.js','./data.js','./manifest.json','./assets/logo.png','./assets/icon-192.png'];
+const C='eqtbas-v3';
+const ASSETS=['./','./index.html','./styles.css','./app.js','./data.js','./fcm.js','./manifest.json','./assets/logo.png','./assets/icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{
@@ -9,6 +9,29 @@ self.addEventListener('fetch',e=>{
     return res;
   }).catch(()=>caches.match('./index.html'))));
 });
+
+/* --- Firebase Cloud Messaging --- */
+try{
+  importScripts('https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js');
+  importScripts('https://www.gstatic.com/firebasejs/10.12.0/firebase-messaging-compat.js');
+  firebase.initializeApp({
+    apiKey:"AIzaSyCWFxI-jWaO6XjdHCC8AAb780wjeWThg8U",
+    authDomain:"itqan-ifrs.firebaseapp.com",
+    projectId:"itqan-ifrs",
+    storageBucket:"itqan-ifrs.firebasestorage.app",
+    messagingSenderId:"270743202291",
+    appId:"1:270743202291:web:b40721219c3eae607f0a86"
+  });
+  const _m=firebase.messaging();
+  _m.onBackgroundMessage(function(p){
+    const n=p.notification||{};
+    self.registration.showNotification(n.title||'اقتباس اليوم',{
+      body:n.body||'',
+      icon:'./assets/icon-192.png', badge:'./assets/icon-192.png',
+      tag:'eqtbas-daily', data:{url:(p.fcmOptions&&p.fcmOptions.link)||(p.data&&p.data.url)||'./'}
+    });
+  });
+}catch(e){}
 
 /* --- التذكير اليومي --- */
 function dayQuote(){
