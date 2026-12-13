@@ -78,6 +78,7 @@ function viewHome(){
       const n = Q.filter(q=>q.c===c.id).length;
       return `<a class="cbox" href="#/cat/${c.id}"><b>${esc(c.name)}</b><span>${n} اقتباسًا</span></a>`;
     }).join('')}</div>
+    <a class="cbox wide" href="#/images" style="margin-bottom:6px"><b>صور الحكم والأقوال</b><span>${(window.IMAGES||[]).length} صورة جاهزة للمشاركة</span></a>
     <div class="sect-h"><h2>أكثر المؤلفين اقتباسًا</h2></div>
     <div class="cgrid">${topAuthors.map(id=>`<a class="cbox" href="#/author/${id}"><b>${esc(byAuthor[id].n)}</b><span>${counts[id]} اقتباسًا</span></a>`).join('')}</div>
     <div class="sect-h"><h2>أحدث الإضافات</h2><a href="#/cat/">تصفح الكل</a></div>
@@ -133,6 +134,24 @@ function viewSingle(id){
     ${Q.filter(x=>x.a===q.a&&x.i!==q.i).slice(0,3).map(x=>qcard(x)).join('')}`;
   renderCats('');
 }
+function viewImages(){
+  const I = window.IMAGES||[];
+  main.innerHTML = `<div class="sect-h"><h2>صور الحكم والأقوال</h2><span style="font-size:.74rem;color:var(--muted)">${I.length} صورة</span></div>
+    <div class="note">كل صورة جاهزة للمشاركة: اضغط عليها لتكبيرها وتحميلها أو مشاركتها.</div>
+    <div class="igrid">${I.map((x,i)=>`<a class="icell" href="#/imgfull/${x.f}" data-f="${x.f}"><img loading="lazy" src="images/${x.f}" alt="اقتباس"></a>`).join('')}</div>`;
+  renderCats('');
+}
+function viewImageFull(fn){
+  const I=(window.IMAGES||[]).find(x=>x.f===fn);
+  const q=I?byId[I.q]:null;
+  main.innerHTML = `<div class="sect-h"><h2>صورة اقتباس</h2><a href="#/images">كل الصور</a></div>
+    <img class="ifull" src="images/${fn}" alt="اقتباس">
+    <div class="img-btns" style="margin-top:14px">
+      <a class="btn primary" href="images/${fn}" download>تحميل الصورة</a>
+      ${q?`<a class="btn" href="#/q/${q.i}">صفحة الاقتباس</a>`:''}
+    </div>`;
+  renderCats('');
+}
 function viewAbout(){
   main.innerHTML = `<div class="author-hd"><h1>عن اقتباس</h1>
     <p>«اقتباس» مكتبة عربية للأقوال والحكم من الفلاسفة والأدباء والعلماء والقادة والشعراء، ومن الأمثال الشعبية. لكل قول بطاقة تحمل صاحبه ومصدره، ورابطًا للتحقق.</p></div>
@@ -160,6 +179,8 @@ function route(){
   else if(parts[0]==='author') viewAuthor(parts[1]);
   else if(parts[0]==='search') viewSearch(decodeURIComponent((qs||'').replace(/^q=/,'')));
   else if(parts[0]==='q') viewSingle(parts[1]);
+  else if(parts[0]==='images') viewImages();
+  else if(parts[0]==='imgfull') viewImageFull(parts[1]);
   else if(parts[0]==='unsure') viewUnsure();
   else if(parts[0]==='about') viewAbout();
   else if(parts[0]==='img'){ viewHome(); const q=byId[parts[1]]; if(q) setTimeout(()=>openImg(q),150); }
@@ -191,6 +212,42 @@ main.addEventListener('click', async e=>{
 });
 el('#btn-random').onclick=()=>{ const q=Q[Math.floor(Math.random()*Q.length)]; if(q) openImg(q); };
 el('#btn-about').onclick=()=>location.hash='#/about';
+/* --- التذكير اليومي --- */
+function todayKey(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function bellState(){
+  const on=localStorage.getItem('eqtbas.notify')==='1' && ('Notification' in window) && Notification.permission==='granted';
+  const b=el('#btn-bell'); if(b){b.classList.toggle('on',on);b.title=on?'التذكير اليومي مفعّل':'فعّل التذكير اليومي';}
+  return on;
+}
+async function showDaily(){
+  if(!bellState()) return;
+  const q=Q[dayIndex()]; if(!q) return;
+  const a=byAuthor[q.a]||{n:''};
+  const reg=await navigator.serviceWorker.ready;
+  await reg.showNotification('اقتباس اليوم',{
+    body:'«'+q.t+'» — '+a.n,
+    icon:'assets/icon-192.png', badge:'assets/icon-192.png',
+    tag:'eqtbas-daily', data:{url:'#/q/'+q.i}
+  });
+  localStorage.setItem('eqtbas.notified',todayKey());
+}
+async function toggleDaily(){
+  if(!('Notification' in window)){toast('جهازك لا يدعم الإشعارات');return;}
+  if(bellState()){ localStorage.setItem('eqtbas.notify','0'); bellState(); toast('تم إيقاف التذكير اليومي'); return; }
+  const perm = Notification.permission==='granted' ? 'granted' : await Notification.requestPermission();
+  if(perm!=='granted'){ toast('لم يُسمح بالإشعارات من المتصفح'); return; }
+  localStorage.setItem('eqtbas.notify','1');
+  try{
+    const reg=await navigator.serviceWorker.ready;
+    if('periodicSync' in reg){ await reg.periodicSync.register('daily-quote',{minInterval:12*60*60*1000}); }
+  }catch(e){}
+  bellState(); toast('تم تفعيل التذكير اليومي باقتباس جديد كل يوم');
+  if(localStorage.getItem('eqtbas.notified')!==todayKey()) showDaily().catch(()=>{});
+}
+el('#btn-bell').onclick=toggleDaily;
+if(localStorage.getItem('eqtbas.notify')==='1'){
+  setTimeout(()=>{ bellState(); if(localStorage.getItem('eqtbas.notified')!==todayKey()) showDaily().catch(()=>{}); },1500);
+}
 el('#q').addEventListener('input',e=>{
   const v=e.target.value.trim();
   el('#q-clear').hidden=!v;
