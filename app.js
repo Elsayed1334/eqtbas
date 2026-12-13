@@ -229,6 +229,7 @@ async function showDaily(){
   const q=Q[dayIndex()]; if(!q) return;
   const a=byAuthor[q.a]||{n:''};
   const reg=await navigator.serviceWorker.ready;
+  if(!reg.showNotification) return;
   await reg.showNotification('اقتباس اليوم',{
     body:'«'+q.t+'» — '+a.n,
     icon:'assets/icon-192.png', badge:'assets/icon-192.png',
@@ -239,7 +240,8 @@ async function showDaily(){
 async function toggleDaily(){
   if(!('Notification' in window)){toast('جهازك لا يدعم الإشعارات');return;}
   if(bellState()){ localStorage.setItem('eqtbas.notify','0'); bellState(); toast('تم إيقاف التذكير اليومي'); return; }
-  const perm = Notification.permission==='granted' ? 'granted' : await Notification.requestPermission();
+  let perm='denied';
+  try{ perm = Notification.permission==='granted' ? 'granted' : await Notification.requestPermission(); }catch(_){ perm='denied'; }
   if(perm!=='granted'){ toast('لم يُسمح بالإشعارات من المتصفح'); return; }
   localStorage.setItem('eqtbas.notify','1');
   try{
