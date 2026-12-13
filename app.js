@@ -25,6 +25,33 @@ const qIndex = Q.map(q=>{
 /* ---------- toast ---------- */
 let toastT;
 function toast(msg){const t=el('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200);}
+/* --- كشف الآيفون وطريقة تفعيل الإشعارات عليه --- */
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isStandalone = (window.navigator.standalone === true) || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+const iosNeedsInstall = isIOS && !isStandalone;
+function iosHelp(){
+  let d = document.getElementById('ios-help');
+  if(d){ d.classList.add('on'); return; }
+  d = document.createElement('div');
+  d.id = 'ios-help';
+  d.className = 'ios-wrap';
+  d.innerHTML = `<div class="ios-card">
+    <h3>الإشعارات على الآيفون</h3>
+    <p>سفاري في التاب مش بيسمح بالإشعارات. لازم تضيف الموقع للشاشة الرئيسية الأول:</p>
+    <ol>
+      <li>اضغط زر المشاركة <b>(المربع اللي فيه سهم لفوق)</b> في شريط سفاري.</li>
+      <li>اختار <b>«إضافة إلى الشاشة الرئيسية»</b>.</li>
+      <li>اقفل سفاري وافتح <b>«اقتباس»</b> من الأيقونة اللي اتضافت.</li>
+      <li>اضغط <b>«تفعيل»</b> — هيوصلك إشعار تجريبي على طول.</li>
+    </ol>
+    <p class="ios-note">محتاج iOS 16.4 أو أحدث، ويفضّل يكون الجهاز مش في وضع الطاقة المنخفضة.</p>
+    <button class="btn primary" id="ios-help-close">تمام</button>
+  </div>`;
+  document.body.appendChild(d);
+  d.addEventListener('click', e=>{ if(e.target.id==='ios-help-close' || e.target===d){ d.classList.remove('on'); } });
+  requestAnimationFrame(()=>d.classList.add('on'));
+}
+window.__eqtbasIosHelp = iosHelp;
 
 /* ---------- categories nav ---------- */
 function renderCats(active){
@@ -73,8 +100,8 @@ function viewHome(){
     ${notifOn?`<div class="note" style="display:flex;align-items:center;gap:10px;justify-content:space-between">
       <span>الإشعارات مفعّلة على هذا الجهاز. جرّبها الآن.</span>
       <button class="btn" id="test-notif" style="white-space:nowrap">إرسال إشعار تجريبي</button></div>`:`<div class="note" style="display:flex;align-items:center;gap:10px;justify-content:space-between">
-      <span>فعّل التذكير اليومي ليصلك اقتباس جديد كل يوم على جوالك.</span>
-      <button class="btn primary" id="enable-notif" style="white-space:nowrap">تفعيل</button></div>`}
+      <span>${iosNeedsInstall?'على الآيفون: أضف الموقع للشاشة الرئيسية الأول، وبعدها فعّل الإشعارات.':'فعّل التذكير اليومي ليصلك اقتباس جديد كل يوم على جوالك.'}</span>
+      <button class="btn primary" id="enable-notif" style="white-space:nowrap">${iosNeedsInstall?'طريقة التفعيل':'تفعيل'}</button></div>`}
     <section class="hero">
       <div class="hero-label">اقتباس اليوم</div>
       ${tq?qcard(tq,{cls:'today'}):''}
@@ -240,7 +267,8 @@ async function showDaily(){
   localStorage.setItem('eqtbas.notified',todayKey());
 }
 async function toggleDaily(){
-  if(!('Notification' in window)){toast('جهازك لا يدعم الإشعارات');return;}
+  if(iosNeedsInstall){ iosHelp(); return; }
+  if(!('Notification' in window)){ toast(isIOS?'الإشعارات محتاجة iOS 16.4 أو أحدث، وبعد إضافة الموقع للشاشة الرئيسية':'جهازك لا يدعم الإشعارات'); return; }
   if(bellState()){ localStorage.setItem('eqtbas.notify','0'); bellState(); toast('تم إيقاف التذكير اليومي'); return; }
   let perm='denied';
   try{ perm = Notification.permission==='granted' ? 'granted' : await Notification.requestPermission(); }catch(_){ perm='denied'; }
