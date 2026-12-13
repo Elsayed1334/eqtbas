@@ -398,6 +398,24 @@ el('#img-share').onclick=()=>{
   },'image/png');
 };
 
+/* ---------- install prompt ---------- */
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault(); deferredPrompt=e;
+  if(window.matchMedia('(display-mode: standalone)').matches) return;
+  if(localStorage.getItem('eqtbas.installed')==='1') return;
+  const bar=document.createElement('div');
+  bar.className='note';
+  bar.style.cssText='display:flex;align-items:center;gap:10px;justify-content:space-between;margin:14px';
+  bar.innerHTML='<span>ثبّت «اقتباس» على شاشتك الرئيسية لتفتحه بسرعة ويصلك التذكير اليومي.</span><button class="btn primary" id="do-install" style="white-space:nowrap">تثبيت</button>';
+  main.parentNode.insertBefore(bar,main);
+  bar.querySelector('#do-install').onclick=async()=>{
+    bar.remove(); if(!deferredPrompt) return;
+    deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null;
+  };
+});
+window.addEventListener('appinstalled',()=>{localStorage.setItem('eqtbas.installed','1');});
+
 /* ---------- boot ---------- */
 window.addEventListener('hashchange',route);
 route();
