@@ -151,6 +151,7 @@ function route(){
   else if(parts[0]==='search') viewSearch(decodeURIComponent((qs||'').replace(/^q=/,'')));
   else if(parts[0]==='unsure') viewUnsure();
   else if(parts[0]==='about') viewAbout();
+  else if(parts[0]==='img'){ viewHome(); const q=byId[parts[1]]; if(q) setTimeout(()=>openImg(q),150); }
   else viewHome();
   window.scrollTo({top:0,behavior:'instant'});
 }
