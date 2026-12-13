@@ -98,7 +98,7 @@ function viewAuthor(id){
   const list = Q.filter(q=>q.a===id);
   main.innerHTML = `<div class="author-hd">
       <h1>${esc(a.n)}</h1>
-      <div class="meta">${esc(a.y||'')} · ${esc(catName[a.c]||'')} · ${list.length} اقتباسًا</div>
+      <div class="meta"><span dir="ltr" style="unicode-bidi:isolate">${esc(a.y||'')}</span> · ${esc(catName[a.c]||'')} · ${list.length} اقتباسًا</div>
       ${a.bio?`<p>${esc(a.bio)}</p>`:''}
       ${a.wp?`<a href="${esc(a.wp)}" target="_blank" rel="noopener" style="font-size:.78rem">صفحة المؤلف ↗</a>`:''}
     </div>
