@@ -70,7 +70,9 @@ function viewHome(){
   const recent = Q.slice(-8).reverse();
   const notifOn = localStorage.getItem('eqtbas.notify')==='1';
   main.innerHTML = `
-    ${notifOn?'':`<div class="note" style="display:flex;align-items:center;gap:10px;justify-content:space-between">
+    ${notifOn?`<div class="note" style="display:flex;align-items:center;gap:10px;justify-content:space-between">
+      <span>الإشعارات مفعّلة على هذا الجهاز. جرّبها الآن.</span>
+      <button class="btn" id="test-notif" style="white-space:nowrap">إرسال إشعار تجريبي</button></div>`:`<div class="note" style="display:flex;align-items:center;gap:10px;justify-content:space-between">
       <span>فعّل التذكير اليومي ليصلك اقتباس جديد كل يوم على جوالك.</span>
       <button class="btn primary" id="enable-notif" style="white-space:nowrap">تفعيل</button></div>`}
     <section class="hero">
@@ -247,7 +249,9 @@ async function toggleDaily(){
     const r=await window.eqtbasEnablePush();
     if(r && r.ok){
       localStorage.setItem('eqtbas.notify','1'); bellState();
-      toast('تم تفعيل الإشعارات اليومية على هذا الجهاز');
+      toast('تم التفعيل — بنبعتلك إشعار تجريبي دلوقتي');
+      if(window.eqtbasTestPush) window.eqtbasTestPush().catch(()=>{});
+      setTimeout(()=>{ if(location.hash===''||location.hash==='#/') route(); },1200);
       return;
     }
     if(r && r.reason==='denied'){ toast('لم يُسمح بالإشعارات من المتصفح'); return; }
@@ -261,7 +265,14 @@ async function toggleDaily(){
   if(localStorage.getItem('eqtbas.notified')!==todayKey()) showDaily().catch(()=>{});
 }
 el('#btn-bell').onclick=toggleDaily;
-main.addEventListener('click',e=>{ if(e.target.id==='enable-notif'){ toggleDaily(); } });
+main.addEventListener('click',async e=>{
+  if(e.target.id==='enable-notif'){ toggleDaily(); return; }
+  if(e.target.id==='test-notif'){
+    if(!window.eqtbasTestPush){ toast('الإشعارات غير مفعّلة على هذا الجهاز'); return; }
+    const r=await window.eqtbasTestPush();
+    toast(r&&r.ok?'تم إرسال إشعار تجريبي — هيوصل خلال ثوانٍ':'تعذر الإرسال، جرّب تاني');
+  }
+});
 if(localStorage.getItem('eqtbas.notify')==='1'){
   setTimeout(()=>{ bellState(); if(localStorage.getItem('eqtbas.notified')!==todayKey()) showDaily().catch(()=>{}); },1500);
 }

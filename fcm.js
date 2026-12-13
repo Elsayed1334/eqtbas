@@ -56,4 +56,17 @@ window.eqtbasEnablePush=async function(){
 if(localStorage.getItem('eqtbas.push')==='1' && ('Notification' in window) && Notification.permission==='granted'){
   setTimeout(()=>{init().catch(()=>{});},2000);
 }
+
+const EP='https://script.google.com/macros/s/AKfycbwl-mrj_9EdIdU1av5vVspPCkU0ZGPt80VVBW3ZuksNbExf9bjG2dVUvA7Nmd6HOT3_/exec';
+const TEST_KEY='test-3k9p2';
+window.eqtbasTestPush=async function(){
+  const token=window.EQTBAS_FCM.token||localStorage.getItem('eqtbas.token')||'';
+  if(!token) return {ok:false,reason:'no-token'};
+  try{
+    await fetch(EP,{method:'POST',mode:'no-cors',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({test:true,key:TEST_KEY,token:token})});
+    return {ok:true};
+  }catch(e){ return {ok:false,reason:e.message}; }
+};
 })();
