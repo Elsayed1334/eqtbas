@@ -1,7 +1,7 @@
 {
   "name": "اقتباس — حكم وأقوال المفكرين والأدباء",
   "short_name": "اقتباس",
-  "description": "مكتبة موثقة من الحكم والأقوال مع مصادرها وصور مشاركة أنيقة.",
+  "description": "مكتبة موثقة من الحكم والأقوال مع مصادرها وصور مشاركة أنيقة، وموضوعات، وتحدٍّ يومي.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./index.html",
@@ -10,10 +10,17 @@
   "orientation": "portrait",
   "background_color": "#0f0d0b",
   "theme_color": "#0f0d0b",
+  "categories": ["books", "education", "lifestyle"],
   "icons": [
     {"src":"assets/icon-192.png","sizes":"192x192","type":"image/png"},
     {"src":"assets/icon-512.png","sizes":"512x512","type":"image/png"},
     {"src":"assets/maskable-192.png","sizes":"192x192","type":"image/png","purpose":"maskable"},
     {"src":"assets/maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ],
+  "shortcuts": [
+    {"name":"تحدي اليوم","short_name":"تحدي","url":"./daily/","icons":[{"src":"assets/icon-192.png","sizes":"192x192"}]},
+    {"name":"المفضلة","short_name":"المفضلة","url":"./favorites/","icons":[{"src":"assets/icon-192.png","sizes":"192x192"}]},
+    {"name":"لعبة مين قال؟","short_name":"لعبة","url":"./quiz/","icons":[{"src":"assets/icon-192.png","sizes":"192x192"}]},
+    {"name":"اقتباس عشوائي","short_name":"عشوائي","url":"./topics/","icons":[{"src":"assets/icon-192.png","sizes":"192x192"}]}
   ]
 }
