@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>اقتباس — حكم وأقوال المفكرين والأدباء عبر التاريخ</title>
+<meta name="description" content="اقتباس: مكتبة موثّقة من حكم وأقوال الفلاسفة والأدباء والعلماء والقادة والشعراء والأمثال، مع مصدر كل قول ورابطه، وصور مشاركة أنيقة.">
+<meta name="theme-color" content="#0f0d0b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="اقتباس">
+<meta property="og:title" content="اقتباس — حكم وأقوال المفكرين والأدباء بمصادرها">
+<meta property="og:description" content="303 اقتباسًا موثقًا لـ138 مؤلفًا، مع المصدر والسنة، وصور مشاركة أنيقة.">
+<meta property="og:image" content="https://elsayed1334.github.io/eqtbas/images/i0001.jpg">
+<meta property="og:url" content="https://elsayed1334.github.io/eqtbas/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css?v=2">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1QWMDDZC1F"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-1QWMDDZC1F');</script>
+<style id="tap44">@media (max-width:640px){button,[role=button],.btn,.chip,.tab,.icon-btn,.iconbtn,.fav,.fav-btn,.qact,.cat-chip,.tag,.l,.q,.mini,.mini-wa,.tool,.tpl,.sw,.ico,.x,.copy,.lang,.lang-btn,.langsw,.cpb,.theme-btn,.prod-store,.link-more,.offer-meta,.btn-sm,.btn.sm,.btn.ghost,.btn.gold,.btn.primary,.btn.s,.on,.rm-b,.rm-x,.pb,.js-copyrss{min-height:44px;display:inline-flex;align-items:center;justify-content:center}button,.icon-btn,.iconbtn,.fav,.fav-btn,.x,.ico,.tool,.sw,.copy,.lang,.lang-btn,.theme-btn,.lang-toggle,.mini,.mini-wa,.qact,.rm-b,.rm-x{min-width:44px}}</style></head>
+<body>
+<header class="hdr">
+  <a class="brand" href="#/">
+    <img class="brand-logo" src="assets/logo.png" alt="اقتباس">
+    <span class="brand-txt"><b>اقتباس</b><i>حكم وأقوال المفكرين والأدباء</i></span>
+  </a>
+  <div class="hdr-actions">
+    <button class="icon-btn" id="btn-random" title="اقتباس عشوائي" aria-label="اقتباس عشوائي">↻</button>
+    <button class="icon-btn" id="btn-bell" title="فعّل التذكير اليومي" aria-label="التذكير اليومي"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
+    <button class="icon-btn" id="btn-about" title="عن الموقع" aria-label="عن الموقع">؟</button>
+  </div>
+</header>
+<nav class="cats" id="cats" aria-label="الأقسام"></nav>
+<div class="searchwrap">
+  <input id="q" type="search" placeholder="ابحث في الأقوال أو المؤلفين أو الموضوعات…" autocomplete="off" aria-label="بحث">
+  <button class="clear-btn" id="q-clear" hidden>×</button>
+</div>
+<main id="main"></main>
+<footer class="ftr">
+  <img src="assets/logo.png" alt="" class="ftr-logo">
+  <p>اقتباس — كل قول هنا مقترن بمصدره. الأقوال المشهورة المنسوبة خطأً لم تُنشر، وما لم نتحقق من نسبته وُضع في <a href="#/unsure">قسم مستقل</a>.</p>
+  <p class="ftr-small">موقع مجاني · <a href="#/about">عن الموقع ومنهجه</a></p>
+</footer>
+
+<div class="modal" id="img-modal" hidden>
+  <div class="modal-in">
+    <button class="modal-x" id="img-close" aria-label="إغلاق">×</button>
+    <canvas id="share-canvas" width="1080" height="1080"></canvas>
+    <div class="img-ctrls">
+      <div class="seg" id="variants">
+        <button data-v="midnight" class="on">ليل</button>
+        <button data-v="emerald">زمرد</button>
+        <button data-v="parchment">رَق</button>
+      </div>
+      <div class="seg" id="sizes">
+        <button data-s="square" class="on">مربع</button>
+        <button data-s="story">ستوري</button>
+      </div>
+    </div>
+    <div class="img-btns">
+      <button class="btn primary" id="img-dl">تحميل الصورة</button>
+      <button class="btn" id="img-share">مشاركة</button>
+    </div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-messaging-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="data.js"></script>
+<script src="fcm.js"></script>
+<script src="app.js?v=2"></script>
+<div id="netFoot" dir="rtl" style="display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:9px 10px;margin:18px 10px 10px;background:#101c31;color:#e8d9a0;border-radius:12px;font-size:13px;line-height:1.7;text-align:center"><a href="https://elsayed1334.github.io/hikayat-net/" style="color:#c9a227;text-decoration:none;font-weight:800;white-space:nowrap">شبكة الحكايات</a><span style="color:#c9a22788">·</span><a href="https://elsayed1334.github.io/riwaq/" style="color:#fff;text-decoration:none;font-weight:700;white-space:nowrap">رواق</a><span style="color:#c9a22788">·</span><a href="https://elsayed1334.github.io/mamlakat-alhawadit/" style="color:#fff;text-decoration:none;font-weight:700;white-space:nowrap">مملكة الحواديت</a><span style="color:#c9a22788">·</span><a href="https://elsayed1334.github.io/tarikh-yarwi/" style="color:#fff;text-decoration:none;font-weight:700;white-space:nowrap">التاريخ يروي</a><span style="color:#c9a22788">·</span><span style="color:#c9a227;font-weight:800;white-space:nowrap">اقتباس</span><span style="color:#c9a22788">·</span><a href="https://elsayed1334.github.io/word-connect/" style="color:#fff;text-decoration:none;font-weight:700;white-space:nowrap">تحدي الحروف</a><span style="color:#c9a22788">·</span><a href="https://elsayed1334.github.io/jawab-game/" style="color:#fff;text-decoration:none;font-weight:700;white-space:nowrap">جاوب لو تقدر</a><span style="color:#c9a22788">·</span><a href="https://elsayed1334.github.io/talween/" style="color:#fff;text-decoration:none;font-weight:700;white-space:nowrap">ألواني</a></div>
+<script src="https://elsayed1334.github.io/ads/ads.js" defer></script>
+</body>
+</html>
+
