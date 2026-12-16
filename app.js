@@ -793,7 +793,7 @@ function nashrUrl(q){
   p.set('text',postText(q));
   p.set('link',quoteLink(q));
   if(img) p.set('img',canon('images/'+img.f));
-  return 'https://elsayed1334.github.io/nashr/?'+p.toString();
+  return 'https://nashr.itqan-ifrs.com/?'+p.toString();
 }
 
 /* ---------- speech ---------- */
