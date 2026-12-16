@@ -1,5 +1,5 @@
-const C='eqtbas-v12';
-const ASSETS=['./','./index.html','./styles.css?v=3','./app.js?v=4','./data.js','./topics.js','./fcm.js','./manifest.json',
+const C='eqtbas-v13';
+const ASSETS=['./','./index.html','./styles.css?v=3','./app.js?v=5','./data.js','./topics.js','./fcm.js','./manifest.json',
   './assets/logo.png','./assets/icon-192.png','./fonts/fonts.css',
   './fonts/J7aRnpd8CGxBHpUrtLMA7w.woff2','./fonts/J7acnpd8CGxBHp2VkaY6zp5yGw.woff2',
   './fonts/Iura6YBj_oCad4k1nzGBCw.woff2','./fonts/Iurf6YBj_oCad4k1l4qkHrFpiQ.woff2',
