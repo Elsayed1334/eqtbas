@@ -1,7 +1,0 @@
-/* ===== هوية A على اقتباس ===== */
-:root{
-  --ink:#f7f3e9; --ink2:#efe8d8; --ink3:#e7dfcd;
-  --gold:#0b6b4f; --gold-l:#0d7d5c; --gold-d:#084f3b;
-  --text:#1d2a24; --muted:#5a6a61; --line:#e3dbc9; --r:14px;
-}
-body.v-a{ background:#f7f3e9 !important; color:#1d2a24 !important; font-family:"Cairo","Noto Sans Arabic","Segoe UI",system-ui,sans-serif; }
