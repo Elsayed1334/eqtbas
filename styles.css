@@ -330,3 +330,79 @@ body.is-offline .offline-bar{display:block}
   background:var(--ink2);color:var(--text);font-family:inherit;font-size:.92rem;outline:none}
 .en #en-q:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,162,74,.12)}
 .bdg b{word-break:break-word;line-height:1.4}
+
+/* ================= THEME v2 — eqtbas ================= */
+:root{--v2-pri:#1E1A16;--v2-pri2:#26201A;--v2-acc:#8FBF7F;--v2-gold:#C8A24A;--v2-bg:#0F0D0B;--v2-ink:#ECE5D7;--v2-card:#1A1612;--v2-line:rgba(200,162,74,.22)}
+
+/* ================= THEME v2 — طبقة تحسين موحّدة (ديسمبر 2026) ================= */
+:root{
+  --v2-pri:#0A3550; --v2-pri2:#0F5A80; --v2-acc:#14A594; --v2-gold:#E8B54A;
+  --v2-bg:#F1F6FA; --v2-ink:#10243A; --v2-card:#fff; --v2-line:#DFE8F0;
+  --v2-r:16px; --v2-sh:0 10px 26px -22px rgba(10,53,80,.55);
+  --v2-sh2:0 18px 40px -28px rgba(10,53,80,.5);
+}
+body{ -webkit-font-smoothing:antialiased; }
+h2{ letter-spacing:0; display:flex; align-items:center; gap:9px; font-weight:800; }
+h2::before{ content:"❖"; color:var(--v2-gold); font-size:.62em; line-height:1; }
+.card,.std,.topic-item,.level-item,.support-way,.num div{
+  border-radius:var(--v2-r);
+  border:1px solid var(--v2-line);
+  box-shadow:var(--v2-sh);
+  transition:transform .2s, box-shadow .2s, border-color .2s;
+}
+.card:hover,.topic-item:hover,.level-item:hover,.std:hover{
+  border-color:color-mix(in srgb, var(--v2-gold) 45%, var(--v2-line));
+  box-shadow:var(--v2-sh2);
+}
+.btn{
+  border-radius:14px; font-weight:800;
+  background:linear-gradient(180deg,var(--v2-pri2) 0%,var(--v2-pri) 100%);
+  box-shadow:0 12px 22px -16px rgba(10,53,80,.85), inset 0 1px 0 rgba(255,255,255,.12);
+  transition:transform .18s, filter .18s, box-shadow .18s;
+}
+.btn:hover{ filter:brightness(1.06); transform:translateY(-1px); }
+.btn:active{ transform:translateY(1px); }
+.btn.gold,.btn.g{
+  background:linear-gradient(135deg,#FFE6A6 0%,var(--v2-gold) 55%,#C79433 100%);
+  color:#2E2200;
+  box-shadow:0 12px 22px -16px rgba(200,150,50,.9), inset 0 1px 0 rgba(255,255,255,.5);
+}
+.btn.teal,.btn.t{
+  background:linear-gradient(180deg,#17B8A6 0%,var(--v2-acc) 100%);
+  box-shadow:0 12px 22px -16px rgba(20,165,148,.9);
+}
+.btn.ghost,.btn.w{ background:#fff; color:var(--v2-pri); border:1px solid var(--v2-line); box-shadow:var(--v2-sh); }
+.chip,.pill,.tab{
+  border-radius:999px; font-weight:700;
+  border:1px solid var(--v2-line);
+  transition:background .2s, border-color .2s, color .2s;
+}
+.chip:hover{border-color:color-mix(in srgb, var(--v2-gold) 50%, var(--v2-line))}
+.tab{border-radius:12px}
+.tab.on{background:linear-gradient(180deg,var(--v2-pri2),var(--v2-pri)); color:#fff}
+.stat,.stats>div{border-radius:14px; box-shadow:var(--v2-sh)}
+.opt,.optb{
+  border-radius:14px; border:1.5px solid var(--v2-line);
+  transition:border-color .2s, background .2s, transform .15s;
+}
+.opt:hover,.optb:hover{border-color:color-mix(in srgb, var(--v2-acc) 55%, var(--v2-line))}
+input,select,textarea{border-radius:12px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--v2-gold);box-shadow:0 0 0 3px color-mix(in srgb, var(--v2-gold) 22%, transparent)}
+table{border-radius:14px; overflow:hidden}
+thead th{background:color-mix(in srgb, var(--v2-pri) 6%, #fff)}
+tbody tr:nth-child(even) td{background:color-mix(in srgb, var(--v2-pri) 3%, #fff)}
+footer{border-top:1px solid var(--v2-line)}
+::selection{background:color-mix(in srgb, var(--v2-gold) 45%, transparent)}
+:focus-visible{outline:2px solid var(--v2-gold); outline-offset:2px}
+@media (max-width:640px){
+  .btn,.tab,.chip,.opt,.optb,.lang,.back{min-height:44px}
+  .card,.topic-item,.level-item{padding:15px}
+}
+
+/* الوضع الداكن: تصحيح عناصر الطبقة الفاتحة */
+.btn.ghost,.btn.w{background:transparent;color:var(--v2-gold);border:1px solid var(--v2-line);box-shadow:none}
+thead th{background:rgba(255,255,255,.06)!important;color:inherit}
+tbody tr:nth-child(even) td{background:rgba(255,255,255,.03)}
+.card,.std,.topic-item,.level-item,.num div{background:var(--v2-card)}
+input,select,textarea{background:rgba(255,255,255,.04);color:inherit;border:1px solid var(--v2-line)}
+
