@@ -230,7 +230,7 @@ function viewHome(){
     <a class="cbox wide" href="${href('images/')}" data-nav style="margin-top:14px"><b>صور الحكم والأقوال</b><span>${IMG.length} صورة جاهزة للمشاركة</span></a>
     <div class="sect-h"><h2>أكثر المؤلفين اقتباسًا</h2></div>
     <div class="cgrid">${topAuthors.map(id=>`<a class="cbox" href="${authorLink(byAuthor[id])}" data-nav><b>${esc(byAuthor[id].n)}</b><span>${counts[id]} اقتباسًا</span></a>`).join('')}</div>
-    <div class="sect-h"><h2>أحدث الإضافات</h2><a href="${href('cat/')}" data-nav>تصفح الكل</a></div>
+    <div class="sect-h"><h2>أحدث الإضافات</h2><a href="${href('archive/')}" data-nav>تصفح الكل</a></div>
     ${recent.map(q=>qcard(q)).join('')}`;
   renderCats(''); observeReads();
 }
